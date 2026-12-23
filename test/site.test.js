@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import worker from '../src/data.js';
 import { createCard, checkName, showCard } from '../src/site.js';
@@ -109,4 +110,11 @@ test('when the data service is down, a card is never reported as missing', async
     assert.equal(made.status, 503);
     assert.match((await made.json()).error, /ลอง/);
   }
+});
+
+test('shared links to the site itself are titled with its name', () => {
+  const page = (file) => readFileSync(new URL(`../public/${file}`, import.meta.url), 'utf8');
+  assert.match(page('index.html'), /<title>dear2u<\/title>/);
+  assert.match(page('index.html'), /<meta property="og:title" content="dear2u">/);
+  assert.match(page('make.html'), /<meta property="og:title" content="[^"]*dear2u">/);
 });

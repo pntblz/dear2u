@@ -30,7 +30,7 @@ async function answer(request) {
   if (pathname === '/api/cards' && request.method === 'POST') return site.createCard(request, process.env);
   if (request.method !== 'GET') return new Response('', { status: 405 });
   if (/^\/api\/names\/[^/]+$/.test(pathname)) return site.checkName(request, process.env);
-  return await file(pathname) ?? (/^\/[^/]+$/.test(pathname) ? site.showCard(request, process.env) : new Response('ไม่พบ', { status: 404 }));
+  return await file(pathname) ?? (/^\/[^/.]+$/.test(pathname) ? site.showCard(request, process.env) : new Response('ไม่พบ', { status: 404 }));
 }
 
 createServer(async (req, res) => {
