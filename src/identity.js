@@ -17,7 +17,7 @@ export function siteChecker(load = download, now = Date.now) {
     // An unknown name may be a new key, but look at most once a minute.
     if (!keys.has(kid) && now() - loadedAt > 60_000) {
       const { keys: list } = await load(`${issuer}/.well-known/jwks`);
-      keys = new Map(await Promise.all(list.map(async (jwk) =>
+      keys = new Map(await Promise.all(list.filter((jwk) => jwk.kty === 'RSA').map(async (jwk) =>
         [jwk.kid, await crypto.subtle.importKey('jwk', { kty: jwk.kty, n: jwk.n, e: jwk.e }, RSA, false, ['verify'])])));
       loadedAt = now();
     }

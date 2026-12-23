@@ -7,7 +7,9 @@ import { makeEnv } from './helpers.js';
 const RSA = { name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' };
 const ours = await crypto.subtle.generateKey(RSA, true, ['sign', 'verify']);
 const theirs = await crypto.subtle.generateKey(RSA, true, ['sign', 'verify']);
-const jwks = { keys: [{ ...await crypto.subtle.exportKey('jwk', ours.publicKey), kid: 'k1' }] };
+const other = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+// A key of another kind in the list must not stop ours from being read.
+const jwks = { keys: [{ ...await crypto.subtle.exportKey('jwk', other.publicKey), kid: 'ec' }, { ...await crypto.subtle.exportKey('jwk', ours.publicKey), kid: 'k1' }] };
 
 const NOW = 1_800_000_000;
 const good = {
