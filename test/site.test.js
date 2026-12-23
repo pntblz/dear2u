@@ -136,3 +136,10 @@ test('link preview pictures have a full address, as chat apps need', () => {
     assert.match(html, /<meta property="og:image" content="https:\/\/dear2u\.vercel\.app\/og\.png">/, file);
   }
 });
+
+test('every page carries the site name in its top bar', () => {
+  for (const file of ['index.html', 'make.html', 'card.html']) {
+    const html = readFileSync(new URL(`../public/${file}`, import.meta.url), 'utf8');
+    assert.match(html, /<span class="brand">dear2u<\/span>/, file);
+  }
+});
