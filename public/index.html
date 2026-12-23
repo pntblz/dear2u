@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ส.ค.ส. การ์ดปีใหม่ที่แต่งเองได้</title>
+<meta name="description" content="ทำการ์ดปีใหม่ด้วยตัวเอง เขียนคำที่อยากบอก แล้วส่งให้คนที่คิดถึง">
+<meta property="og:title" content="ส.ค.ส. การ์ดปีใหม่ที่แต่งเองได้">
+<meta property="og:description" content="ทำการ์ดปีใหม่ด้วยตัวเอง เขียนคำที่อยากบอก แล้วส่งให้คนที่คิดถึง">
+<meta property="og:image" content="/og.png">
+<meta name="theme-color" content="#D7E0E1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chonburi&family=Great+Vibes&family=Niramit:wght@400;500;600&family=Trirong:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body class="home">
+<header class="home-bar"><span class="brand">ส.ค.ส.</span>
+  <nav aria-label="หัวข้อในหน้านี้"><a href="#how">วิธีทำ</a><a href="#samples">ตัวอย่าง</a><a href="#contact">ติดต่อ</a></nav></header>
+<main>
+  <section class="home-main">
+    <div class="fan" aria-hidden="true"><div></div><div></div><div></div></div>
+    <div class="home-text">
+      <h1>ส่งความสุข</h1>
+      <p class="lead phrases"><span>ทำการ์ดปีใหม่ด้วยตัวเอง</span> <span>เขียนคำที่อยากบอก</span> <span>แล้วส่งให้คนที่คิดถึง</span></p>
+      <div class="choices">
+        <section class="panel choice">
+          <h2>ทำการ์ด</h2>
+          <p class="phrases"><span>แต่งหน้าปก</span> <span>เขียนข้อความข้างใน</span> <span>แล้วรับรหัสไปส่งต่อ</span></p>
+          <a class="btn" href="/make">เริ่มทำการ์ด</a>
+        </section>
+        <section class="panel choice">
+          <h2>มีรหัสการ์ด</h2>
+          <form id="open-form" novalidate>
+            <label for="code">รหัสหรือชื่อลิงก์ที่ได้รับ</label>
+            <input id="code" name="code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="เช่น 7K2MQX" aria-describedby="code-error">
+            <p class="error" id="code-error" aria-live="polite"></p>
+            <button class="btn quiet">เปิดการ์ด</button>
+          </form>
+        </section>
+      </div>
+      <p class="countdown" id="countdown" hidden></p>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap">
+      <h2>ทำการ์ดหนึ่งใบใน 3 ขั้นตอน</h2>
+      <ol class="steps">
+        <li><div class="step-art" aria-hidden="true"><div class="tiles" id="art-cover"></div></div>
+          <h3>แต่งหน้าปก</h3><p class="phrases"><span>เลือกสี ลาย ภาพ และคำอวยพร</span> <span>มีให้เลือกอย่างละ 6 แบบ</span></p></li>
+        <li><div class="step-art" aria-hidden="true"><div class="mini-letter" id="art-letter"><p><i>ถึง มินท์</i>ขอให้ปีนี้ใจดีกับเธอ<br>และมีเรื่องให้ยิ้มทุกวัน</p></div></div>
+          <h3>เขียนข้างใน</h3><p class="phrases"><span>พิมพ์ได้ทั้งไทยและอังกฤษ</span> <span>ถ้านึกคำไม่ออก</span> <span>กด “ช่วยคิดให้” ได้</span></p></li>
+        <li><div class="step-art" aria-hidden="true"><div class="ticket"><b>7K2MQX</b><span>/hbd-mint</span></div></div>
+          <h3>ส่งต่อ</h3><p class="phrases"><span>รับรหัส 6 ตัว</span> <span>หรือตั้งชื่อลิงก์เอง</span> <span>แล้วส่งให้ผู้รับเปิดอ่าน</span></p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="samples" id="samples">
+    <div class="wrap"><h2>เริ่มจากแบบที่ชอบ</h2><p class="sub">กดเลือกการ์ดที่ถูกใจ แล้วแต่งต่อเป็นของคุณ</p></div>
+    <ul class="line" id="line"></ul>
+  </section>
+
+  <section class="band last">
+    <div class="wrap ending">
+      <div>
+        <h2>เรื่องที่ควรรู้ก่อนส่ง</h2>
+        <dl class="facts">
+          <div><dt>ต้องสมัครสมาชิกไหม</dt><dd>ไม่ต้อง เปิดเว็บแล้วเริ่มทำการ์ดได้เลย</dd></div>
+          <div><dt>ใครเปิดอ่านการ์ดได้บ้าง</dt><dd class="phrases"><span>ทุกคนที่มีรหัสหรือลิงก์</span> <span>ถ้าเป็นข้อความส่วนตัว</span> <span>แนะนำให้ใช้รหัสสุ่ม</span> <span>เพราะเดายากกว่าชื่อที่ตั้งเอง</span></dd></div>
+          <div><dt>แก้ไขหลังสร้างแล้วได้ไหม</dt><dd class="phrases"><span>ไม่ได้ ตรวจข้อความให้เรียบร้อยก่อนกดสร้าง</span> <span>ถ้าพลาดไป</span> <span>ทำใบใหม่แล้วส่งรหัสใหม่แทนได้</span></dd></div>
+          <div><dt>ทำค้างไว้ก่อนได้ไหม</dt><dd class="phrases"><span>ได้ แบบที่แต่งไว้จะยังอยู่</span> <span>เมื่อกลับมาเปิดด้วยเครื่องและเบราว์เซอร์เดิม</span></dd></div>
+        </dl>
+      </div>
+      <section class="panel contact" id="contact">
+        <h2 class="phrases"><span>ติดปัญหาตรงไหน</span> <span>ทักมาได้เลย</span></h2>
+        <p class="phrases"><span>เปิดการ์ดไม่ได้</span> <span>หรือเจอจุดที่ใช้งานแล้วติดขัด</span> <span>ส่งข้อความมาทาง Discord ได้ที่</span></p>
+        <div class="result"><span id="discord">@luv4yumie</span><button type="button" class="btn quiet small" id="copy-discord">คัดลอกชื่อ</button></div>
+        <p class="note" id="copy-note" aria-live="polite"></p>
+      </section>
+    </div>
+  </section>
+</main>
+<script type="module" src="/js/home.js"></script>
+</body>
+</html>

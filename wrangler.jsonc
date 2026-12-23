@@ -1,0 +1,15 @@
+{
+  // The card store only. The website itself runs on Vercel (vercel.json).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dear2u-data",
+  "main": "src/data.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "d1_databases": [
+    { "binding": "DB", "database_name": "dear2u", "database_id": "6fb9b289-6997-4794-8f2b-04e92f821c4b", "preview_database_id": "DB", "migrations_dir": "migrations" }
+  ],
+  "ratelimits": [
+    { "name": "CREATE_LIMIT", "namespace_id": "2027", "simple": { "limit": 10, "period": 60 } }
+  ]
+}

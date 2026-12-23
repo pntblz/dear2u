@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ทำการ์ดปีใหม่ · ส.ค.ส.</title>
+<meta name="description" content="เลือกลาย เลือกภาพ เขียนข้อความ แล้วส่งให้คนที่คิดถึง">
+<meta property="og:title" content="ทำการ์ดปีใหม่ · ส.ค.ส.">
+<meta property="og:description" content="เลือกลาย เลือกภาพ เขียนข้อความ แล้วส่งให้คนที่คิดถึง">
+<meta property="og:image" content="/og.png">
+<meta name="theme-color" content="#D7E0E1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chonburi&family=Great+Vibes&family=Niramit:wght@400;500;600&family=Trirong:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body class="maker">
+<header class="bar"><a href="/">หน้าแรก</a><span class="brand">ส.ค.ส.</span><a href="/#code">เปิดด้วยรหัส</a></header>
+<main class="maker-main">
+  <section class="stage" aria-label="ตัวอย่างการ์ด">
+    <div class="card-box" id="card"></div>
+    <p class="hint-line">แตะเพื่อเปิด ลากเพื่อหมุนดูรอบๆ</p>
+    <div class="stage-actions">
+      <button type="button" class="btn quiet" id="flip">เปิดการ์ด</button>
+      <button type="button" class="btn quiet" id="shuffle">สุ่มแบบใหม่</button>
+    </div>
+  </section>
+  <form class="panel editor" id="editor" novalidate>
+    <h1>แต่งการ์ด</h1>
+    <fieldset class="picks round" data-field="theme"><legend>สี</legend><div class="row"></div></fieldset>
+    <fieldset class="picks square" data-field="pattern"><legend>ลาย</legend><div class="row"></div></fieldset>
+    <fieldset class="picks oval" data-field="picture"><legend>ภาพในกรอบ</legend><div class="row"></div></fieldset>
+    <fieldset class="picks words" data-field="headline"><legend>คำบนหน้าปก</legend><div class="row"></div></fieldset>
+    <fieldset class="picks words borders" data-field="border"><legend>กรอบข้อความด้านใน</legend><div class="row"></div></fieldset>
+    <div class="field"><label for="to">ถึงใคร</label><input id="to" name="to" maxlength="40" autocomplete="off" placeholder="ชื่อผู้รับ"></div>
+    <div class="field">
+      <div class="label-line"><label for="letter">ข้อความ</label><button type="button" class="link" id="suggest">ช่วยคิดให้</button></div>
+      <textarea id="letter" name="letter" rows="5" maxlength="500" placeholder="เขียนไทยหรืออังกฤษก็ได้"></textarea>
+      <p class="count" id="letter-count"></p>
+    </div>
+    <div class="field"><label for="from">จากใคร</label><input id="from" name="from" maxlength="40" autocomplete="off" placeholder="ชื่อของคุณ"></div>
+    <p class="error" id="editor-error" role="alert"></p>
+    <button class="btn wide">แชร์การ์ด</button>
+  </form>
+</main>
+<dialog id="share" aria-labelledby="share-title">
+  <form id="share-form" novalidate>
+    <h2 id="share-title">จะส่งแบบไหนดี</h2>
+    <label class="option"><input type="radio" name="how" value="code" checked><span><b>ใช้รหัสสุ่ม</b><small>ได้รหัส 6 ตัว เดายาก เหมาะกับข้อความส่วนตัว</small></span></label>
+    <label class="option"><input type="radio" name="how" value="slug"><span><b>ตั้งชื่อลิงก์เอง</b><small>จำง่าย แต่คนที่เดาชื่อถูกก็เปิดอ่านได้</small></span></label>
+    <div class="slug" id="slug-box" hidden>
+      <label for="slug">ชื่อลิงก์</label>
+      <div class="slug-input"><span id="host"></span><input id="slug" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="hbd-mint" aria-describedby="slug-note"></div>
+      <p class="note" id="slug-note" aria-live="polite">ใช้ a–z, 0–9 และขีด -</p>
+    </div>
+    <p class="note">สร้างแล้วจะกลับมาแก้ไขไม่ได้ ตรวจข้อความอีกรอบก่อนนะ</p>
+    <p class="error" id="share-error" role="alert"></p>
+    <div class="dialog-actions"><button type="button" class="btn quiet" data-close>กลับไปแก้</button><button class="btn" id="create">สร้างการ์ด</button></div>
+  </form>
+  <div id="share-done" hidden>
+    <h2 tabindex="-1" id="done-title">การ์ดพร้อมส่งแล้ว</h2>
+    <p class="result-label">รหัส</p>
+    <div class="result"><output class="code" id="out-code"></output><button type="button" class="btn quiet small" data-copy="out-code">คัดลอก</button></div>
+    <p class="result-label">ลิงก์</p>
+    <div class="result"><output id="out-link"></output><button type="button" class="btn quiet small" data-copy="out-link">คัดลอก</button></div>
+    <p class="note" id="copy-note" aria-live="polite"></p>
+    <div class="dialog-actions"><a class="btn quiet" id="view" target="_blank" rel="noopener">ดูการ์ด</a><button type="button" class="btn" id="native-share" hidden>ส่งต่อ</button><button type="button" class="btn quiet" data-close>ปิด</button></div>
+  </div>
+</dialog>
+<script type="module" src="/js/make.js"></script>
+</body>
+</html>
