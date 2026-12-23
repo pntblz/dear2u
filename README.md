@@ -3,7 +3,7 @@
 ทำการ์ดพับ แล้วส่งต่อด้วยรหัส 6 ตัวหรือลิงก์ที่ตั้งชื่อเอง
 
 - **เว็บ** อยู่บน Vercel: หน้าเว็บใน `public/` และฟังก์ชันใน `api/`
-- **การ์ด** เก็บใน Cloudflare D1 โดยมี Worker เล็กๆ ชื่อ `dear2u-data` (`src/data.js`) เป็นตัวรับส่งข้อมูล เว็บต้องมีกุญแจถึงจะเรียกได้
+- **การ์ด** เก็บใน Cloudflare D1 โดยมี Worker เล็กๆ ชื่อ `dear2u-data` (`src/data.js`) เป็นตัวรับส่งข้อมูล รับเฉพาะคำขอจากเว็บนี้
 
 ## ลองในเครื่อง
 
@@ -17,10 +17,9 @@
 
 เว็บขึ้นเองทุกครั้งที่ push เข้า `main` ส่วนที่เก็บการ์ดอัปเดตด้วย `npm run deploy:data`
 
-ค่าที่ต้องตั้งใน Vercel (Settings → Environment Variables)
+ค่าที่ต้องตั้งใน Vercel (Settings → Environment Variables) มีค่าเดียวคือ `CARD_API` ที่อยู่ของ Worker
 
-- `CARD_API` ที่อยู่ของ Worker เช่น `https://dear2u-data.<ชื่อบัญชี>.workers.dev`
-- `CARD_KEY` กุญแจ ต้องตรงกับที่ตั้งไว้ด้วย `npx wrangler secret put CARD_KEY` ห้ามใส่ลงในโค้ด
+ไม่มีกุญแจให้เก็บ Worker เช็กบัตรยืนยันตัวตนที่ Vercel ออกให้เว็บเอง (`src/identity.js`) ถ้าย้ายทีมหรือเปลี่ยนชื่อโปรเจกต์ใน Vercel ให้แก้ `SITE_TEAM` กับ `SITE_PROJECT` ใน `wrangler.jsonc` แล้วรัน `npm run deploy:data`
 
 ## แก้ตรงไหน
 

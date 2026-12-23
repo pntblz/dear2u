@@ -1,5 +1,8 @@
 // The card store: a small service in front of the D1 database. Only the site may call it.
 import { validateDesign, checkSlug, normalizeName } from '../public/js/design.js';
+import { siteChecker } from './identity.js';
+
+const isSite = siteChecker();
 
 const MAX_BODY = 16_000;
 // No 0/O, 1/I/L: codes get read aloud and typed by hand.
@@ -25,7 +28,7 @@ async function createCard(request, env) {
   if (!request.headers.get('content-type')?.startsWith('application/json')) {
     return refuse(415, 'ส่งข้อมูลผิดรูปแบบ');
   }
-  const visitor = request.headers.get('x-visitor') ?? 'unknown'; // set by the site, which holds the key
+  const visitor = request.headers.get('x-visitor') ?? 'unknown'; // set by the site, the only caller let in
   if (!(await env.CREATE_LIMIT.limit({ key: visitor })).success) {
     return refuse(429, 'ทำการ์ดเร็วไปนิด รอสักหนึ่งนาทีแล้วลองใหม่นะ');
   }
@@ -76,9 +79,13 @@ async function readCard(name, env) {
 const digest = async (text) =>
   new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))).join();
 
+// CARD_KEY exists only when running on one computer (tools/dev.js); online, the site proves who it is.
 // Comparing digests keeps the time taken from hinting at how much of a guess was right.
-const allowed = async (request, env) => Boolean(env.CARD_KEY)
-  && await digest(request.headers.get('authorization') ?? '') === await digest(`Bearer ${env.CARD_KEY}`);
+async function allowed(request, env) {
+  const header = request.headers.get('authorization') ?? '';
+  if (env.CARD_KEY && await digest(header) === await digest(`Bearer ${env.CARD_KEY}`)) return true;
+  return header.startsWith('Bearer ') && isSite(header.slice(7), env.SITE_TEAM, env.SITE_PROJECT);
+}
 
 function nameIn(pathname) {
   try { return normalizeName(decodeURIComponent(pathname)); } catch { return ''; }

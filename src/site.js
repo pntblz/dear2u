@@ -5,12 +5,13 @@ import { normalizeName } from '../public/js/design.js';
 const template = readFileSync(new URL('../public/card.html', import.meta.url), 'utf8');
 const AWAY = 'ที่เก็บการ์ดไม่ตอบ รอสักครู่แล้วลองใหม่นะ';
 
-// Answers null when the store cannot be reached, is broken, or does not accept our key.
-async function ask(path, env, send, { headers, ...init } = {}) {
+// Answers null when the store cannot be reached, is broken, or does not recognise us.
+async function ask(path, request, env, send, { headers, ...init } = {}) {
+  const identity = request.headers.get('x-vercel-oidc-token') ?? env.CARD_KEY; // the key is for local use only
   try {
     const res = await send(env.CARD_API + path, {
       ...init,
-      headers: { ...headers, authorization: `Bearer ${env.CARD_KEY}` },
+      headers: { ...headers, authorization: `Bearer ${identity}` },
       signal: AbortSignal.timeout(8000),
     });
     if (res.status === 401 || (res.status >= 500 && res.status !== 503)) {
@@ -31,7 +32,7 @@ async function pass(res) {
 }
 
 export async function createCard(request, env, send = fetch) {
-  return pass(await ask('/api/cards', env, send, {
+  return pass(await ask('/api/cards', request, env, send, {
     method: 'POST',
     headers: {
       'content-type': request.headers.get('content-type') ?? '',
@@ -50,7 +51,7 @@ function nameFrom(request) {
 }
 
 export async function checkName(request, env, send = fetch) {
-  return pass(await ask(`/api/names/${encodeURIComponent(nameFrom(request))}`, env, send));
+  return pass(await ask(`/api/names/${encodeURIComponent(nameFrom(request))}`, request, env, send));
 }
 
 const escapeHtml = (s) =>
@@ -76,7 +77,7 @@ const awayPage = `<!doctype html>
 
 export async function showCard(request, env, send = fetch) {
   const name = nameFrom(request);
-  const res = name ? await ask(`/api/cards/${encodeURIComponent(name)}`, env, send) : { status: 404 };
+  const res = name ? await ask(`/api/cards/${encodeURIComponent(name)}`, request, env, send) : { status: 404 };
   if (!res || (res.status !== 200 && res.status !== 404)) return page(awayPage, 503);
 
   const design = res.status === 200 ? (await res.json()).design : null;

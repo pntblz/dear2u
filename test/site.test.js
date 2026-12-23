@@ -118,3 +118,21 @@ test('shared links to the site itself are titled with its name', () => {
   assert.match(page('index.html'), /<meta property="og:title" content="dear2u">/);
   assert.match(page('make.html'), /<meta property="og:title" content="[^"]*dear2u">/);
 });
+
+test("the site shows the store the identity its host gave it, on every kind of request", async () => {
+  const seen = [];
+  const send = async (url, init) => { seen.push(init.headers.authorization); return Response.json({ error: 'x' }, { status: 404 }); };
+  const headers = { 'x-vercel-oidc-token': 'aaa.bbb.ccc', 'content-type': 'application/json' };
+  const env = { CARD_API: 'https://data.test' };
+  await createCard(new Request('https://card.test/api/cards', { method: 'POST', headers, body: '{}' }), env, send);
+  await checkName(new Request('https://card.test/api/names/party', { headers }), env, send);
+  await showCard(new Request('https://card.test/party', { headers }), env, send);
+  assert.deepEqual(seen, Array(3).fill('Bearer aaa.bbb.ccc'));
+});
+
+test('link preview pictures have a full address, as chat apps need', () => {
+  for (const file of ['index.html', 'make.html']) {
+    const html = readFileSync(new URL(`../public/${file}`, import.meta.url), 'utf8');
+    assert.match(html, /<meta property="og:image" content="https:\/\/dear2u\.vercel\.app\/og\.png">/, file);
+  }
+});

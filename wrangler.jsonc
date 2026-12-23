@@ -6,6 +6,8 @@
   "compatibility_date": "2026-11-01",
   "workers_dev": true,
   "preview_urls": false,
+  // Only this Vercel project, in production, may use the store.
+  "vars": { "SITE_TEAM": "napatrapee-pm", "SITE_PROJECT": "dear2u" },
   "d1_databases": [
     { "binding": "DB", "database_name": "dear2u", "database_id": "6fb9b289-6997-4794-8f2b-04e92f821c4b", "preview_database_id": "DB", "migrations_dir": "migrations" }
   ],
